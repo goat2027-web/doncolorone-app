@@ -6,7 +6,10 @@ document.addEventListener("play", function(e){ document.querySelectorAll("video"
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MR.Doncolorone — Snowglobe</title>
+<title>Mr.Doncolorone — Snowglobe</title>
+<link rel="preconnect" href="https://googleapis.com">
+<link rel="preconnect" href="https://gstatic.com" crossorigin>
+<link href="https://googleapis.com" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif; }
   body { background: #000; color: #fff; overflow-x: hidden; }
@@ -121,7 +124,366 @@ document.addEventListener("play", function(e){ document.querySelectorAll("video"
   .tg-group-btn { padding: 5px 12px; border-radius: 99px; border: 1px solid rgba(0, 229, 255, 0.45); background: rgba(0, 175, 255, 0.16); color: #9beeff; font-size: 12px; font-weight: 500; text-decoration: none; cursor: pointer; transition: 0.2s; }
   .tg-group-btn:hover { background: rgba(0, 175, 255, 0.3); }
 
+
+@property --rim-angle { syntax: "<angle>"; initial-value: 0deg; inherits: true; }
+@keyframes logoPulse20 { 0%,100%{transform:scale(1)} 50%{transform:scale(1.2)} }
+.logo-wrap img { animation: logoPulse20 3.2s ease-in-out infinite !important; }
+.mr-peach { color: #ffc4b5 !important; text-shadow: none !important; filter: none !important; font-weight: 700 !important; }
+#info-screen .info-board, .card, .top-glass, .modal-card {
+  background: linear-gradient(165deg, rgba(64, 18, 5, 0.86) 0%, rgba(26, 5, 2, 0.94) 100%) !important;
+  border: 1px solid rgba(255, 145, 55, 0.42) !important;
+}
+button, .btn, .order-btn, .btn-enter {
+  position: relative !important; z-index: 1;
+  background: linear-gradient(135deg, rgba(255, 110, 15, 0.36) 0%, rgba(195, 32, 0, 0.48) 100%) !important;
+  border: 1.5px solid transparent !important; color: #fff8f0 !important;
+}
+button::before, .btn::before, .order-btn::before, .btn-enter::before {
+  content: ""; position: absolute; inset: -2px; border-radius: inherit; padding: 2px; --rim-angle: inherit;
+  background: conic-gradient(from var(--rim-angle), rgba(255,110,15,.15) 0%, rgba(255,140,25,.22) 62%, rgba(255,215,110,.85) 76%, rgba(255,255,255,1) 82%, rgba(255,175,55,.85) 88%, rgba(255,110,15,.15) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none;
+}
+button:active, .btn:active, .order-btn:active, .btn-enter:active {
+  transform: scale(0.97) !important;
+  background: radial-gradient(circle at 50% 45%, #ffb732 0%, #ff6a00 52%, #d93600 100%) !important;
+  box-shadow: 0 0 28px rgba(255, 120, 15, 0.9), inset 0 0 18px rgba(255, 235, 160, 0.85) !important;
+}
+.btn-spark-flake { position: absolute; width: 13.5px; height: 13.5px; pointer-events: none; z-index: 5; opacity: 0; filter: drop-shadow(0 0 5px #fff) drop-shadow(0 0 10px rgba(255,200,90,.9)); }
+
+@keyframes coreIgnite {
+  0%, 100% {
+    transform: scale(0.62);
+    opacity: 0.14;
+  }
+  50% {
+    transform: scale(1.16);
+    opacity: 0.96;
+  }
+}
+.center-globe {
+  position: relative !important;
+  isolation: isolate;
+  background: radial-gradient(circle at 50% 48%, #072152 0%, #030f29 58%, #010510 100%) !important;
+  border: 1.5px solid rgba(255, 165, 75, 0.78) !important;
+  box-shadow: 0 0 28px rgba(255, 105, 20, 0.58), inset 0 0 18px rgba(1, 4, 14, 0.94) !important;
+}
+.center-globe::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 195, 75, 0.98) 0%,
+    rgba(255, 105, 15, 0.88) 42%,
+    rgba(165, 24, 18, 0.52) 68%,
+    rgba(24, 14, 48, 0.0) 100%
+  );
+  animation: coreIgnite 4.0s ease-in-out infinite;
+}
+
+
+/* 1. Шрифт Mr.Doncolorone и текст кнопок в ледяном аквамариновом оттенке с большой сферы */
+.mr-peach, .top-brand, .brand-title, .logo-text {
+  color: #58adc2 !important;
+  -webkit-text-fill-color: #58adc2 !important;
+  text-shadow: none !important;
+  filter: none !important;
+  font-weight: 700 !important;
+}
+
+button, .btn, .order-btn, .btn-enter {
+  color: #7ef2ff !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.4px;
+  box-shadow:
+    0 0 22px rgba(255, 130, 25, 0.42),
+    0 0 42px rgba(255, 85, 0, 0.24),
+    inset 0 1px 1px rgba(255, 225, 160, 0.35) !important;
+}
+
+/* 2. Воодушевляющее, мягко пульсирующее свечение в ритме вальса */
+@keyframes waltzGlow {
+  0%, 100% {
+    opacity: 0.38;
+    transform: scale(0.96);
+    filter: blur(11px);
+  }
+  38% {
+    opacity: 0.92;
+    transform: scale(1.06);
+    filter: blur(15px);
+  }
+  68% {
+    opacity: 0.68;
+    transform: scale(1.02);
+    filter: blur(13px);
+  }
+}
+
+button::after, .btn::after, .order-btn::after, .btn-enter::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: inherit;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(255, 195, 85, 0.58) 0%,
+    rgba(255, 125, 25, 0.34) 48%,
+    rgba(255, 75, 0, 0.12) 72%,
+    transparent 90%
+  );
+  z-index: -1;
+  pointer-events: none;
+  will-change: transform, opacity, filter;
+  animation: waltzGlow 4.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.sound-toggle {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 120;
+  width: 38px;
+  height: 38px;
+  border-radius: 50% !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  background: rgba(35, 12, 6, 0.65) !important;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 175, 85, 0.45) !important;
+  color: #7ef2ff !important;
+  cursor: pointer;
+  padding: 0 !important;
+}
+
+/* Верхний бейдж над "Давай познакомимся!" в тёплой янтарно-огненной гамме */
+.info-badge {
+  background: linear-gradient(135deg, rgba(255, 145, 35, 0.34) 0%, rgba(195, 58, 8, 0.44) 100%) !important;
+  border: 1px solid rgba(255, 195, 95, 0.58) !important;
+  box-shadow:
+    0 4px 18px rgba(255, 115, 20, 0.28),
+    inset 0 1px 1px rgba(255, 235, 175, 0.45) !important;
+  text-transform: none !important;
+  letter-spacing: 1.2px !important;
+}
+
+/* Почти белый с лёгким тёплым охристым оттенком для надписи Mr.Doncolorone внутри бейджа */
+.info-badge .mr-peach {
+  color: #fdf2dc !important;
+  -webkit-text-fill-color: #fdf2dc !important;
+  text-shadow: 0 1px 6px rgba(90, 25, 2, 0.45) !important;
+  font-weight: 700 !important;
+}
+
+.info-next-btn, .info-next-btn span {
+  color: #f0be59 !important;
+  -webkit-text-fill-color: #f0be59 !important;
+  text-shadow: 0 1px 6px rgba(90, 25, 2, 0.45) !important;
+}
+
+* {
+  font-family: "Montserrat", -apple-system, BlinkMacSystemFont, sans-serif !important;
+}
+
+@keyframes innerLavaGradient {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+
+
+.info-next-btn {
+  width: max-content !important;
+  min-width: unset !important;
+  max-width: none !important;
+  margin: 18px auto 0 !important;
+  padding: 11px 28px !important;
+  border-radius: 99px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  white-space: nowrap !important;
+  text-align: center !important;
+  line-height: 1 !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.4px !important;
+  color: #f0be59 !important;
+  -webkit-text-fill-color: #f0be59 !important;
+}
+
+.info-next-btn {
+  position: relative !important;
+  width: auto !important;
+  min-width: unset !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 12px 30px !important;
+  border-radius: 99px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  white-space: nowrap !important;
+  line-height: 1 !important;
+}
+.info-next-btn .btn-label-center {
+  position: relative;
+  z-index: 3;
+  display: block;
+  white-space: nowrap !important;
+  text-align: center !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.4px !important;
+  color: #f0be59 !important;
+  -webkit-text-fill-color: #f0be59 !important;
+}
+
+.info-next-btn .box-snow {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  pointer-events: none !important;
+}
+
+.info-next-btn {
+  display: inline-grid !important;
+  place-items: center !important;
+  width: auto !important;
+  min-width: 0 !important;
+  padding: 13px 34px !important;
+  border-radius: 99px !important;
+  margin: 0 auto !important;
+  text-indent: 0 !important;
+}
+
+.info-next-btn .btn-label-center {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: auto !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+  line-height: 1 !important;
+}
+
+.info-next-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  max-height: 44px !important;
+  padding: 0 32px !important;
+  border-radius: 99px !important;
+  box-sizing: border-box !important;
+}
+
+.info-next-btn .btn-label-center {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 100% !important;
+  line-height: 1 !important;
+  font-size: 13.5px !important;
+  letter-spacing: 0.6px !important;
+}
+
+.info-next-btn {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: auto !important;
+  height: 44px !important;
+  padding: 0 32px !important;
+  margin: 0 !important;
+  border-radius: 99px !important;
+  white-space: nowrap !important;
+  text-align: center !important;
+  line-height: 1 !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.5px !important;
+  color: #f5c96b !important;
+  -webkit-text-fill-color: #f5c96b !important;
+  background: linear-gradient(125deg, #7a1804 0%, #d9530f 38%, #ff9824 52%, #c93d08 70%, #6b1203 100%) !important;
+  background-size: 240% 240% !important;
+  animation: innerLavaGradient 4.5s ease-in-out infinite !important;
+  cursor: pointer !important;
+}
+
+.info-badge .mr-peach,
+#info-screen .mr-peach {
+  color: #fdf2dc !important;
+  -webkit-text-fill-color: #fdf2dc !important;
+  text-shadow: 0 1px 6px rgba(90, 25, 2, 0.45) !important;
+}
+
+.info-badge,
+.info-badge span,
+.info-badge .mr-peach {
+  color: #fdf2dc !important;
+  -webkit-text-fill-color: #fdf2dc !important;
+}
+.info-board, .cat-board { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//w3.org%22%20width%3D%22120%22%20height%3D%22120%22%20viewBox%3D%220%200%20120%20120%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M60%200%20C40%2020%2C%2080%2040%2C%2060%2060%20C40%2080%2C%2080%20100%2C%2060%20120%20M0%2060%20C20%2040%2C%2040%2080%2C%2060%2060%20C80%2040%2C%20100%2080%2C%20120%2060%22%20stroke%3D%22%23ff9e2c%22%20stroke-width%3D%221.1%22%20stroke-opacity%3D%220.18%22/%3E%3Cpath%20d%3D%22M60%200%20C74%2018%2C%2086%2034%2C%2076%2052%20C68%2066%2C%2052%2054%2C%2044%2068%20C34%2086%2C%2046%20102%2C%2060%20120%20M0%2060%20C18%2074%2C%2034%2086%2C%2052%2076%20C66%2068%2C%2054%2052%2C%2068%2044%20C86%2034%2C%20102%2046%2C%20120%2060%22%20stroke%3D%22%23ff5e00%22%20stroke-width%3D%221.05%22%20stroke-opacity%3D%220.22%22/%3E%3Cpath%20d%3D%22M30%200%20C18%2016%2C%2042%2028%2C%2030%2044%20C20%2056%2C%208%2044%2C%200%2060%20M90%200%20C102%2016%2C%2078%2028%2C%2090%2044%20C100%2056%2C%20112%2044%2C%20120%2060%20M30%20120%20C18%20104%2C%2042%2092%2C%2030%2076%20C20%2064%2C%208%2076%2C%200%2060%20M90%20120%20C102%20104%2C%2078%2092%2C%2090%2076%20C100%2064%2C%20112%2076%2C%20120%2060%22%20stroke%3D%22%23ffd27d%22%20stroke-width%3D%220.95%22%20stroke-opacity%3D%220.15%22/%3E%3Cpath%20d%3D%22M60%2022%20C66%2032%2C%2066%2042%2C%2060%2048%20C54%2042%2C%2054%2032%2C%2060%2022%20Z%20M60%2098%20C66%2088%2C%2066%2078%2C%2060%2072%20C54%2078%2C%2054%2088%2C%2060%2098%20Z%20M22%2060%20C32%2054%2C%2042%2054%2C%2048%2060%20C42%2066%2C%2032%2066%2C%2022%2060%20Z%20M98%2060%20C88%2054%2C%2078%2054%2C%2072%2060%20C78%2066%2C%2088%2066%2C%2098%2060%20Z%22%20stroke%3D%22%23ffb347%22%20stroke-width%3D%221.0%22%20stroke-opacity%3D%220.20%22/%3E%3C/svg%3E"), linear-gradient(165deg, rgba(64, 18, 5, 0.88) 0%, rgba(26, 5, 2, 0.95) 100%) !important; background-repeat: repeat, no-repeat !important; background-size: 120px 120px, 100% 100% !important; background-position: center center, 0 0 !important; }
 </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style id="final-brand-fix">
+.mr-peach,
+.brand-under .mr-peach,
+.info-badge .mr-peach,
+.top-brand .mr-peach {
+  color: #fdf2dc !important;
+  -webkit-text-fill-color: #fdf2dc !important;
+  background: none !important;
+  text-shadow: none !important;
+  filter: none !important;
+}
+</style>
+<style id="final-btn1-fix">
+.btn-enter {
+  color: #f5c96b !important;
+  -webkit-text-fill-color: #f5c96b !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.5px !important;
+  box-shadow:
+    0 0 calc(3px + 5px * var(--beat)) rgba(255, 165, 45, calc(0.19 + 0.37 * var(--beat))),
+    0 0 calc(6px + 6px * var(--beat)) rgba(255, 95, 10, calc(0.11 + 0.21 * var(--beat))),
+    inset 0 1px 1px rgba(255, 225, 160, 0.32) !important;
+}
+.btn-enter::after {
+  inset: -0.5px !important;
+  filter: blur(2.8px) !important;
+  opacity: calc(0.25 + 0.55 * var(--beat)) !important;
+  transform: scale(calc(0.99 + 0.02 * var(--beat))) !important;
+}
+</style>
+<style id="cat-menu-style">#category-screen,#cards50-screen{position:fixed;inset:0;z-index:95;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px 16px;background:radial-gradient(circle at 50% 25%,rgba(68,18,4,.94) 0%,rgba(16,3,1,.99) 100%);opacity:0;pointer-events:none;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease;overflow-y:auto}#category-screen.show,#cards50-screen.show{opacity:1;pointer-events:auto;transform:translateY(0)}#cards50-screen{justify-content:flex-start;padding-top:22px;padding-bottom:70px}.cat-board{width:100%;max-width:440px;padding:24px 20px 26px;border-radius:26px;background:linear-gradient(165deg,rgba(64,18,5,.88) 0%,rgba(26,5,2,.95) 100%);border:1px solid rgba(255,145,55,.42);box-shadow:0 22px 54px rgba(18,3,1,.85),inset 0 1px 1px rgba(255,200,140,.25);text-align:center}.cat-title{font-size:19px;font-weight:700;color:#fff6eb;margin:12px 0 6px}.cat-sub{font-size:12.5px;color:#e09c6e;margin-bottom:18px;line-height:1.4}.cat-list{display:flex;flex-direction:column;gap:10px}.cat-btn{width:100%;padding:13px 18px!important;border-radius:18px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;font-size:14px!important;font-weight:600!important;color:#f5c96b!important;-webkit-text-fill-color:#f5c96b!important;cursor:pointer}.cat-btn .cat-tag{font-size:12px;padding:4px 10px;border-radius:99px;background:rgba(255,145,35,.22);border:1px solid rgba(255,195,95,.45);color:#fdf2dc!important;-webkit-text-fill-color:#fdf2dc!important}.cat-btn.center-choice{justify-content:center!important;text-align:center!important}.cat-btn.random-btn{justify-content:center!important;text-align:center!important;background:linear-gradient(125deg,#7a1804 0%,#d9530f 45%,#ff9824 55%,#6b1203 100%)!important;background-size:220% 220%!important;animation:innerLavaGradient 4.5s ease-in-out infinite!important}.cat-btn.card50-btn{border-style:dashed!important}.back-mini-btn{padding:6px 12px!important;border-radius:99px!important;font-size:12px!important;color:#f5c96b!important;-webkit-text-fill-color:#f5c96b!important;cursor:pointer}.reroll-btn{width:100%;margin-top:10px;padding:12px 18px!important;border-radius:16px!important;font-size:13.5px!important;color:#fdf2dc!important;-webkit-text-fill-color:#fdf2dc!important;justify-content:center!important}.card-img-wrap{position:relative;aspect-ratio:16/9;background:#140201;overflow:hidden}.card-img-wrap img{width:100%;height:100%;object-fit:cover;display:block}</style>
+
+
+
+<style id="escher-fire-style">.info-board,.cat-board{background:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5NiIgaGVpZ2h0PSIxMTAiIHZpZXdCb3g9IjAgMCA5NiAxMTAiIGZpbGw9Im5vbmUiPjxwb2x5Z29uIHBvaW50cz0iNDgsNCA5MCwyOCA0OCw1MiA2LDI4IiBzdHJva2U9IiNmZmQyN2QiIHN0cm9rZS13aWR0aD0iMS4wIiBzdHJva2Utb3BhY2l0eT0iMC4yOCIgZmlsbD0icmdiYSgyNTUsMTgwLDcwLDAuMDMpIi8+PHBvbHlnb24gcG9pbnRzPSI2LDI4IDQ4LDUyIDQ4LDEwMCA2LDc2IiBzdHJva2U9IiNmZjdiMWMiIHN0cm9rZS13aWR0aD0iMS4wIiBzdHJva2Utb3BhY2l0eT0iMC4yNiIgZmlsbD0icmdiYSgyNTUsOTUsMTUsMC4wNCkiLz48cG9seWdvbiBwb2ludHM9IjkwLDI4IDQ4LDUyIDQ4LDEwMCA5MCw3NiIgc3Ryb2tlPSIjZDkzODA4IiBzdHJva2Utd2lkdGg9IjEuMCIgc3Ryb2tlLW9wYWNpdHk9IjAuMzAiIGZpbGw9InJnYmEoMTYwLDI1LDQsMC4wNikiLz48cGF0aCBkPSJNNDggMTYgTDc2IDMyIEw0OCA0OCBMMjAgMzIgWiIgc3Ryb2tlPSIjZmZiMzQ3IiBzdHJva2Utd2lkdGg9IjAuNzUiIHN0cm9rZS1vcGFjaXR5PSIwLjIwIi8+PC9zdmc+") repeat center center / 96px auto,linear-gradient(165deg,rgba(64,18,5,.90) 0%,rgba(24,4,1,.96) 100%)!important}</style>
 </head>
 <body>
 <div id="splash">
@@ -132,27 +494,27 @@ document.addEventListener("play", function(e){ document.querySelectorAll("video"
       <canvas id="snow" width="216" height="216"></canvas><canvas id="glare" width="216" height="216" style="position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;"></canvas>
     </div>
   </div>
-  <div class="brand-under">MR.Doncolorone</div>
-  <button class="btn-enter" onclick="go()">Открыть каталог (3 видео)</button>
+  <div class="brand-under"><span class="mr-peach">Mr.Doncolorone</span></div>
+  <button class="btn-enter" onclick="go()">За поздравлениями</button>
 </div>
 
 <div id="info-screen">
   <div class="info-board">
-        <div class="info-badge">MR.Doncolorone</div>
+        <div class="info-badge"><span class="mr-peach">Mr.Doncolorone</span></div>
     <div class="info-title">Давай познакомимся!</div>
     <div class="info-text">
       <p>Привет, дорогой друг! Я художник. Поддерживая добрую старую традицию дарить близким открытки и писать им тёплые пожелания на Новый год, я придумал удобный формат, который мгновенно доходит до адресата, несмотря на расстояния.</p>
-      <p>В каталоге собраны уникальные дизайны видеооткрыток. Ты можешь создать своё личное тёплое поздравление с именем конкретного человека и словами, которые укажешь мне сам.</p>
+      <p>В галерее собраны уникальные дизайны видеооткрыток, которые я сделал сам без использования нейросетей. Ты можешь создать своё личное тёплое поздравление с именем конкретного человека и словами, которые захочешь ему передать.</p>
       <p>Тебе просто нужно выбрать понравившийся дизайн и нажать <b>«Заказать»</b> — я свяжусь с тобой для обсуждения деталей.</p>
     </div>
-    <button class="order-btn" onclick="openCatalogFromInfo()" style="justify-content:center; gap:10px;">
-      <span>Выбрать видеооткрытку</span>
-      <span style="color:#5ce1ff;">→</span>
-    </button>
+    <div style="display:flex; justify-content:center; width:100%; margin-top:20px;">
+      <button class="info-next-btn" onclick="openCatalogFromInfo()">Перейти в галерею</button>
+    </div>
   </div>
 </div>
 
-<div id="catalog"><div class="top-glass"><div class="top-brand">MR.Doncolorone</div><div class="top-actions"><a class="tg-group-btn" href="ВАША_ССЫЛКА_НА_ГРУППУ" target="_blank" onclick="if(window.Telegram&&Telegram.WebApp){Telegram.WebApp.openTelegramLink('ВАША_ССЫЛКА_НА_ГРУППУ');return false;}">Группа</a><div class="top-count">3 видео</div><button class="info-icon-btn" onclick="reopenInfo()" title="О художнике">?</button></div></div><div id="list"></div></div>
+<div id="category-screen"><div class="cat-board"><div class="info-badge"><span class="mr-peach">Mr.Doncolorone</span></div><div class="cat-title">Выбери формат поздравления</div><div class="cat-sub">Подбери видео по бюджету, посмотри всю галерею, доверься случаю или выбери открытку</div><div class="cat-list"><button class="cat-btn" onclick="openVideoCategory(300)"><span>🎬 Видеооткрытка</span><span class="cat-tag">300 ₽</span></button><button class="cat-btn" onclick="openVideoCategory(500)"><span>✨ Видеооткрытка</span><span class="cat-tag">500 ₽</span></button><button class="cat-btn" onclick="openVideoCategory(1500)"><span>👑 Премиум видеооткрытка</span><span class="cat-tag">1 500 ₽</span></button><button class="cat-btn center-choice" onclick="openAllVideos()"><span>🎞 Хочу выбрать сам (все видео)</span></button><button class="cat-btn random-btn" onclick="openRandomVideo()"><span>🎲 Не хочу выбирать — предложить рандомно</span></button><button class="cat-btn card50-btn" onclick="openCards50()"><span>🖼 Открытка</span><span class="cat-tag">50 ₽</span></button></div></div></div><div id="cards50-screen"><div style="width:100%;max-width:480px;"><div class="top-glass"><button class="back-mini-btn" onclick="backToCategories()">← Назад</button><div class="top-brand"><span class="mr-peach">Открытки • 50 ₽</span></div><div class="top-count">3 шт.</div></div><div id="cards50-list"></div></div></div>
+<div id="catalog"><div class="top-glass"><div class="top-brand"><span class="mr-peach">Mr.Doncolorone</span></div><div class="top-actions"><a class="tg-group-btn" href="ВАША_ССЫЛКА_НА_ГРУППУ" target="_blank" onclick="if(window.Telegram&&Telegram.WebApp){Telegram.WebApp.openTelegramLink('ВАША_ССЫЛКА_НА_ГРУППУ');return false;}">Группа</a><div class="top-count">3 видео</div><button class="info-icon-btn" onclick="reopenInfo()" title="О художнике">?</button></div></div><div id="list"></div></div>
 <div id="order-modal">
   <div class="modal-card">
     <div class="modal-head" id="m-title">Видеооткрытка №1</div>
@@ -191,7 +553,7 @@ function draw() {
   const rings = [
     { r: 280, c1: '#04143d', c2: '#006be6', c3: '#5ef4ff', b: 18 },
     { r: 242, c1: '#031033', c2: '#0056cc', c3: '#1cd8ff', b: 14 },
-    { r: 204, c1: '#020c26', c2: '#0042a8', c3: '#00b4ff', b: 12 },
+    { r: 204, c1: '#020c26', c2: '#0042a8', c3: '#ff3d00', b: 12 },
     { r: 166, c1: '#02081c', c2: '#002f80', c3: '#0088e6', b: 10 },
     { r: 128, c1: '#010512', c2: '#001d57', c3: '#0055b3', b: 8 }
   ];
@@ -204,7 +566,10 @@ function draw() {
   });
   ctx.globalCompositeOperation = 'screen';
   const wg = ctx.createRadialGradient(cx + Math.sin(Math.sin(t*1.4)*0.35)*65, cy+235, 10, cx, cy+185, 240);
-  wg.addColorStop(0, 'rgba(215,255,255,0.95)'); wg.addColorStop(0.35, 'rgba(0,225,255,0.65)'); wg.addColorStop(0.7, 'rgba(0,110,255,0.2)'); wg.addColorStop(1, 'transparent');
+  wg.addColorStop(0, "rgba(255, 165, 12, 0.95)");
+  wg.addColorStop(0.35, "rgba(255, 145, 12, 0.68)");
+  wg.addColorStop(0.7, "rgba(255, 75, 0, 0.25)");
+  wg.addColorStop(1, "transparent");
   ctx.fillStyle = wg; ctx.fillRect(0, 0, 800, 800);
   ctx.drawImage(mesh, 0, 0);
   const rl = ctx.createRadialGradient(cx, cy+278, 2, cx, cy+278, 70);
@@ -234,18 +599,29 @@ function makeFlake(type) {
   return sp;
 }
 const sprites = [makeFlake(0), makeFlake(1), makeFlake(2), makeFlake(3)];
-const flakes = Array.from({ length: 28 }, (_, i) => ({
-  x: Math.random()*SW, y: Math.random()*SH, s: 12 + Math.random()*7, vy: 0.35 + Math.random()*0.5,
-  amp: 0.4 + Math.random()*0.6, freq: 0.015 + Math.random()*0.02, ph: Math.random()*6.28,
-  rot: Math.random()*6.28, vr: (Math.random()-0.5)*0.025, t: i % 4, a: 0.7 + Math.random()*0.3
-}));
+const flakes = Array.from({ length: 28 }, (_, i) => {
+  const ang = Math.random() * Math.PI * 2, dist = Math.random() * 78;
+  const speed = 0.32 + Math.random() * 0.42, moveAng = Math.random() * Math.PI * 2;
+  return {
+    x: 108 + Math.cos(ang) * dist, y: 108 + Math.sin(ang) * dist, s: 12 + Math.random() * 7,
+    vx: Math.cos(moveAng) * speed, vy: Math.sin(moveAng) * speed,
+    rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.025, t: i % 3, a: 0.72 + Math.random() * 0.28
+  };
+});
 function drawSnow() {
   sctx.clearRect(0, 0, SW, SH);
+  const cxS = 108, cyS = 108, maxR = 98, mult = fast ? 3.2 : 1;
   flakes.forEach(f => {
-    f.y += fast ? f.vy * 3.5 : f.vy; f.ph += f.freq; f.x += Math.sin(f.ph) * f.amp; f.rot += fast ? f.vr * 3 : f.vr;
-    if (f.y > SH + 12) { f.y = -12; f.x = Math.random()*SW; }
+    f.x += f.vx * mult; f.y += f.vy * mult; f.rot += f.vr * mult;
+    const dx = f.x - cxS, dy = f.y - cyS, d = Math.hypot(dx, dy), limit = maxR - f.s * 0.42;
+    if (d >= limit && d > 0) {
+      const nx = dx / d, ny = dy / d;
+      f.x = cxS + nx * (limit - 0.5); f.y = cyS + ny * (limit - 0.5);
+      const dot = f.vx * nx + f.vy * ny;
+      f.vx -= 2 * dot * nx; f.vy -= 2 * dot * ny;
+    }
     sctx.save(); sctx.globalAlpha = f.a; sctx.translate(f.x, f.y); sctx.rotate(f.rot);
-    sctx.drawImage(sprites[f.t], -f.s/2, -f.s/2, f.s, f.s); sctx.restore();
+    sctx.drawImage(sprites[f.t], -f.s / 2, -f.s / 2, f.s, f.s); sctx.restore();
   });
   requestAnimationFrame(drawSnow);
 }
@@ -253,23 +629,41 @@ drawSnow();
 
 const gc = document.getElementById("glare"), gctx = gc.getContext("2d");
 setInterval(() => {
-  const a = Date.now() * 0.0022;
+  const now = Date.now();
+  const a = now * 0.0022;
+  // Синхронизируем фазу бликов с 4-секундным циклом coreIgnite (0 = холодная синяя фаза, 1 = яркая золотисто-оранжевая фаза)
+  const warmPhase = (Math.sin((now / 4000) * Math.PI * 2 + Math.PI / 2) + 1) * 0.5;
+
   gctx.clearRect(0, 0, 216, 216);
   gctx.save();
-  gctx.beginPath(); gctx.arc(108, 108, 106, 0, Math.PI*2); gctx.clip();
+  gctx.beginPath(); gctx.arc(108, 108, 106, 0, Math.PI * 2); gctx.clip();
+
+  // Основной бегущий блик
   const lx = 108 + Math.cos(a) * 98, ly = 108 + Math.sin(a) * 98;
-  const g1 = gctx.createRadialGradient(lx, ly, 1, lx, ly, 44);
-  g1.addColorStop(0, "rgba(255, 255, 255, 0.92)");
-  g1.addColorStop(0.35, "rgba(110, 238, 255, 0.45)");
-  g1.addColorStop(1, "rgba(0, 180, 255, 0)");
+  const g1 = gctx.createRadialGradient(lx, ly, 1, lx, ly, 46);
+  const c1_core = warmPhase > 0.5
+    ? `rgba(255, ${Math.round(245 - 35 * warmPhase)}, ${Math.round(140 * (1 - warmPhase) + 60 * warmPhase)}, 0.96)`
+    : `rgba(225, 248, 255, 0.92)`;
+  const c1_mid = `rgba(${Math.round(65 + 190 * warmPhase)}, ${Math.round(205 - 35 * warmPhase)}, ${Math.round(255 - 235 * warmPhase)}, ${0.48 + 0.28 * warmPhase})`;
+  const c1_edge = `rgba(${Math.round(20 + 235 * warmPhase)}, ${Math.round(150 - 65 * warmPhase)}, ${Math.round(255 - 255 * warmPhase)}, 0)`;
+
+  g1.addColorStop(0, c1_core);
+  g1.addColorStop(0.38, c1_mid);
+  g1.addColorStop(1, c1_edge);
   gctx.fillStyle = g1;
-  gctx.beginPath(); gctx.arc(lx, ly, 44, 0, Math.PI*2); gctx.fill();
+  gctx.beginPath(); gctx.arc(lx, ly, 46, 0, Math.PI * 2); gctx.fill();
+
+  // Встречный противофазный блик
   const lx2 = 108 + Math.cos(a + Math.PI) * 98, ly2 = 108 + Math.sin(a + Math.PI) * 98;
-  const g2 = gctx.createRadialGradient(lx2, ly2, 1, lx2, ly2, 34);
-  g2.addColorStop(0, "rgba(0, 210, 255, 0.5)");
-  g2.addColorStop(1, "rgba(0, 180, 255, 0)");
+  const g2 = gctx.createRadialGradient(lx2, ly2, 1, lx2, ly2, 36);
+  const c2_mid = `rgba(${Math.round(50 + 205 * warmPhase)}, ${Math.round(190 - 45 * warmPhase)}, ${Math.round(255 - 245 * warmPhase)}, ${0.42 + 0.32 * warmPhase})`;
+  const c2_edge = `rgba(${Math.round(20 + 235 * warmPhase)}, ${Math.round(140 - 60 * warmPhase)}, ${Math.round(255 - 255 * warmPhase)}, 0)`;
+
+  g2.addColorStop(0, c2_mid);
+  g2.addColorStop(1, c2_edge);
   gctx.fillStyle = g2;
-  gctx.beginPath(); gctx.arc(lx2, ly2, 34, 0, Math.PI*2); gctx.fill();
+  gctx.beginPath(); gctx.arc(lx2, ly2, 36, 0, Math.PI * 2); gctx.fill();
+
   gctx.restore();
 }, 16);
 
@@ -380,7 +774,7 @@ function makeCrystal(isEmerald) {
 }
 
 function initBoxSnow() {
-  const richSprites = [makeRichFlake(0), makeRichFlake(1), makeCrystal(false), makeRichFlake(2), makeCrystal(true), makeRichFlake(3), makeCrystal(true)];
+  const richSprites = [makeRichFlake(0), makeRichFlake(1), makeRichFlake(2), makeRichFlake(3)];
   const sizePresets = [7.5, 11, 15, 19]; // 4 чётко разных размера для 3D-глубины
   const boxes = document.querySelectorAll(".top-glass, .order-btn, .info-board");
 
@@ -404,7 +798,7 @@ function initBoxSnow() {
 
     const count = box.classList.contains("info-board") ? 26 : (box.classList.contains("top-glass") ? 18 : 14);
     const items = Array.from({ length: count }, (_, i) => {
-      const sizeBase = sizePresets[i % 4];
+      const sizeBase = sizePresets[i % 3];
       const depthScale = sizeBase / 13; // крупные летят чуть быстрее, мелкие глубже и плавнее
       return {
         x: 20 + Math.random() * 280,
@@ -416,7 +810,7 @@ function initBoxSnow() {
         s: sizeBase * dpr,
         rot: Math.random() * 6.28,
         vr: (Math.random() < 0.5 ? -1 : 1) * (0.025 + Math.random() * 0.045),
-        t: (i + bIdx) % 7,
+        t: (i + bIdx) % 4,
         a: 0.45 + depthScale * 0.38
       };
     });
@@ -521,5 +915,183 @@ function confirmOrder() {
 
 document.addEventListener("play", function(e){ document.querySelectorAll("video").forEach(v => { if(v !== e.target) v.pause(); }); }, true);
 </script>
+
+<script>
+window.addEventListener("DOMContentLoaded", function() {
+  const svgFlake = `<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/><circle cx="12" cy="12" r="2.3" fill="#fffdf5" stroke="none"/></svg>`;
+  const nodes = [{x:"50%",y:"0%",deg:0},{x:"100%",y:"50%",deg:90},{x:"50%",y:"100%",deg:180},{x:"0%",y:"50%",deg:270}];
+  const tracked = [];
+  document.querySelectorAll("button, .btn, .order-btn, .btn-enter").forEach(btn => {
+    btn.style.overflow = "visible";
+    const flakes = nodes.map(n => {
+      const el = document.createElement("span"); el.className = "btn-spark-flake"; el.style.left = n.x; el.style.top = n.y; el.innerHTML = svgFlake; btn.appendChild(el);
+      return { el, deg: n.deg };
+    });
+    tracked.push({ btn, flakes });
+  });
+  function tick(now) {
+    const base = ((now % 3400) / 3400) * 360, peak = (base + 278) % 360;
+    tracked.forEach((item, idx) => { const rev = idx % 2 === 1; const curBase = rev ? (360 - base + 180) % 360 : base; const curPeak = rev ? (360 - peak + 180) % 360 : peak;
+      item.btn.style.setProperty("--rim-angle", curBase.toFixed(2) + "deg");
+      item.flakes.forEach(f => {
+        const diff = Math.abs((curPeak - f.deg + 540) % 360 - 180);
+        if (diff < 30) {
+          const k = Math.pow(Math.cos((diff / 30) * (Math.PI / 2)), 1.6);
+          f.el.style.opacity = k.toFixed(3);
+          f.el.style.transform = `translate(-50%, -50%) scale(${(0.4 + 0.75*k).toFixed(2)}) rotate(${((1-k)*45).toFixed(1)}deg)`;
+        } else { f.el.style.opacity = "0"; }
+      });
+    });
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+});
+</script>
+
+
+<button id="sound-btn" class="sound-toggle" title="Звук">🔇</button>
+<script>
+(function() {
+  let audioCtx = null, isPlaying = false, isMuted = false, inCatalog = false, step = 0, timer = null;
+  const melody = [
+    440.00, 0, 493.88, 523.25, 659.25, 0, 523.25, 493.88,
+    440.00, 659.25, 783.99, 659.25, 523.25, 493.88, 440.00, 0,
+    880.00, 783.99, 659.25, 523.25, 659.25, 0, 493.88, 523.25,
+    440.00, 329.63, 440.00, 493.88, 440.00, 0, 0, 0
+  ];
+  const taiko = [110,0,0,0, 110,0,110,0, 110,0,0,0, 146.83,0,130.81,0];
+
+  function pulseButtons(strength) {
+    document.querySelectorAll("button, .btn, .order-btn, .btn-enter").forEach(btn => {
+      if (btn.id === "sound-btn") return;
+      btn.style.setProperty("--beat", strength.toFixed(2));
+    });
+    setTimeout(() => {
+      document.querySelectorAll("button, .btn, .order-btn, .btn-enter").forEach(btn => {
+        if (btn.id === "sound-btn") return;
+        btn.style.setProperty("--beat", "0");
+      });
+    }, 130);
+  }
+
+  function playKoto(freq, accent) {
+    if (!audioCtx || isMuted || inCatalog || !freq) return;
+    const now = audioCtx.currentTime;
+    const osc1 = audioCtx.createOscillator(), osc2 = audioCtx.createOscillator(), gain = audioCtx.createGain();
+    osc1.type = "sawtooth";
+    osc1.frequency.setValueAtTime(freq * 1.015, now);
+    osc1.frequency.exponentialRampToValueAtTime(freq, now + 0.045);
+    osc2.type = "triangle";
+    osc2.frequency.setValueAtTime(freq * 2, now);
+
+    const filter = audioCtx.createBiquadFilter();
+    filter.type = "lowpass";
+    filter.frequency.setValueAtTime(accent ? 2600 : 1800, now);
+    filter.frequency.exponentialRampToValueAtTime(420, now + 0.65);
+
+    const peak = accent ? 0.075 : 0.048;
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(peak, now + 0.008);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.68);
+
+    const g2 = audioCtx.createGain(); g2.gain.setValueAtTime(0.22, now);
+    osc1.connect(filter); filter.connect(gain);
+    osc2.connect(g2); g2.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc1.start(now); osc2.start(now);
+    osc1.stop(now + 0.7); osc2.stop(now + 0.7);
+  }
+
+  function playTaiko(freq) {
+    if (!audioCtx || isMuted || inCatalog || !freq) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(freq * 1.4, now);
+    osc.frequency.exponentialRampToValueAtTime(freq * 0.55, now + 0.28);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(0.14, now + 0.01);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.34);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(now); osc.stop(now + 0.36);
+  }
+
+  function stopMusicCompletely() {
+    inCatalog = true; isPlaying = false;
+    if (timer) { clearInterval(timer); timer = null; }
+    const btn = document.getElementById("sound-btn");
+    if (btn) btn.style.display = "none";
+  }
+
+  function startMusic() {
+    if (isPlaying || inCatalog) return;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!audioCtx) audioCtx = new AC();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    if (audioCtx.state === "running") {
+      isPlaying = true;
+      const btn = document.getElementById("sound-btn");
+      if (btn && !isMuted) btn.textContent = "🔊";
+      timer = setInterval(() => {
+        if (inCatalog) return;
+        const idx = step % melody.length;
+        const freq = melody[idx], drum = taiko[step % taiko.length];
+        const isAccent = (idx % 4 === 0);
+        if (!isMuted) {
+          if (freq > 0) playKoto(freq, isAccent);
+          if (drum > 0) playTaiko(drum);
+        }
+        if (freq > 0 || drum > 0) pulseButtons(drum > 0 ? 1.0 : 0.55);
+        step++;
+      }, 210);
+    }
+  }
+
+  window.addEventListener("DOMContentLoaded", () => {
+    startMusic();
+    let vStep = 0;
+    setInterval(() => {
+      if (isPlaying || inCatalog) return;
+      const f = melody[vStep % melody.length], d = taiko[vStep % taiko.length];
+      if (f > 0 || d > 0) pulseButtons(d > 0 ? 1.0 : 0.5);
+      vStep++;
+    }, 210);
+
+    const btn = document.getElementById("sound-btn");
+    if (btn) {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (inCatalog) return;
+        if (!isPlaying) { isMuted = false; startMusic(); }
+        else { isMuted = !isMuted; btn.textContent = isMuted ? "🔇" : "🔊"; }
+      });
+    }
+    const catEl = document.getElementById("catalog");
+    if (catEl) {
+      new MutationObserver(() => {
+        if (catEl.classList.contains("show")) stopMusicCompletely();
+      }).observe(catEl, { attributes: true, attributeFilter: ["class"] });
+    }
+  });
+
+  ["pointerdown", "touchstart", "click", "mousemove"].forEach(evt => {
+    window.addEventListener(evt, () => { if (!inCatalog && !isPlaying) startMusic(); }, { passive: true });
+  });
+})();
+</script>
+<script id="cat-menu-js">
+const videoItems=[{id:1,file:"videos/video1.mp4",poster:"videos/video1.jpg",price:300,title:"Видеооткрытка №1",desc:"Уютная праздничная видеооткрытка с твоим именем и тёплыми словами."},{id:2,file:"videos/video2.mp4",poster:"videos/video2.jpg",price:500,title:"Видеооткрытка №2",desc:"Динамичный авторский сюжет с эффектами и персональным текстом."},{id:3,file:"videos/video3.mp4",poster:"videos/video3.jpg",price:1500,title:"Видеооткрытка №3",desc:"Эксклюзивная премиум-открытка ручной работы с индивидуальной постановкой."}];
+const staticCards50=[{id:1,img:"videos/video1.jpg",title:"Авторская открытка №1",desc:"Цифровая праздничная открытка ручной работы с персональной подписью."},{id:2,img:"videos/video2.jpg",title:"Авторская открытка №2",desc:"Яркая новогодняя иллюстрация для мгновенной отправки близким."},{id:3,img:"videos/video3.jpg",title:"Авторская открытка №3",desc:"Зимняя сказочная открытка с твоим тёплым пожеланием."}];
+window.openCatalogFromInfo=function(){document.getElementById("info-screen").classList.add("hide");document.getElementById("info-screen").classList.remove("show");document.getElementById("category-screen").classList.add("show");};
+window.backToCategories=function(){document.querySelectorAll("video").forEach(v=>v.pause());document.getElementById("catalog").classList.remove("show");document.getElementById("cards50-screen").classList.remove("show");document.getElementById("category-screen").classList.add("show");};
+function renderVideos(items,rndMode){const el=document.getElementById("list");el.innerHTML="";const c=document.querySelector("#catalog .top-count");if(c)c.textContent=rndMode?"Сюрприз":(items.length+" видео");items.forEach((it,i)=>{const n=(i+1)<10?"0"+(i+1):""+(i+1);const pr=it.price+" ₽";const d=document.createElement("div");d.className="card";d.innerHTML=`<div class="vid" oncontextmenu="return false;"><span class="num">${rndMode?"🎲 Выбор судьбы":n+" / "+items.length}</span><video src="${it.file}" poster="${it.poster}" controls playsinline preload="none" controlsList="nodownload noplaybackrate" disablePictureInPicture></video></div><div class="body"><div class="v-title">${it.title}</div><div class="v-desc">${it.desc}</div><button class="order-btn" onclick="sendOrder('${it.title} (${pr})','${pr}')"><span>Заказать</span><span class="price">${pr}</span></button>${rndMode?"<button class=\"reroll-btn\" onclick=\"openRandomVideo()\">🎲 Показать другой вариант</button>":""}</div>`;el.appendChild(d);});}
+window.openAllVideos=function(){renderVideos(videoItems,false);document.getElementById("category-screen").classList.remove("show");document.getElementById("catalog").classList.add("show");};
+window.openVideoCategory=function(pf){const fl=videoItems.filter(v=>v.price===pf);renderVideos(fl.length?fl:videoItems,false);document.getElementById("category-screen").classList.remove("show");document.getElementById("catalog").classList.add("show");};
+window.openRandomVideo=function(){const r=videoItems[Math.floor(Math.random()*videoItems.length)];renderVideos([r],true);document.getElementById("category-screen").classList.remove("show");document.getElementById("catalog").classList.add("show");};
+window.openCards50=function(){const b=document.getElementById("cards50-list");b.innerHTML="";staticCards50.forEach((c,i)=>{const n=(i+1)<10?"0"+(i+1):""+(i+1);const d=document.createElement("div");d.className="card";d.innerHTML=`<div class="card-img-wrap" oncontextmenu="return false;"><span class="num">${n} / ${staticCards50.length}</span><img src="${c.img}" alt="${c.title}"></div><div class="body"><div class="v-title">${c.title}</div><div class="v-desc">${c.desc}</div><button class="order-btn" onclick="sendOrder('${c.title} (50 ₽)','50 ₽')"><span>Заказать</span><span class="price">50 ₽</span></button></div>`;b.appendChild(d);});document.getElementById("category-screen").classList.remove("show");document.getElementById("cards50-screen").classList.add("show");};
+window.addEventListener("DOMContentLoaded",function(){const tg=document.querySelector("#catalog .top-glass");if(tg&&!tg.querySelector(".back-mini-btn")){const bb=document.createElement("button");bb.className="back-mini-btn";bb.textContent="← Назад";bb.onclick=backToCategories;tg.insertBefore(bb,tg.firstChild);}});
+</script>
 </body>
+
 </html>
