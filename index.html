@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<script src="https://telegram.org">
+document.addEventListener("play", function(e){ document.querySelectorAll("video").forEach(v => { if(v !== e.target) v.pause(); }); }, true);
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MR.Doncolorone — Snowglobe</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif; }
+  body { background: #000; color: #fff; overflow-x: hidden; }
+  #splash { position: fixed; inset: 0; background: #000; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 100; transition: opacity 0.7s, transform 0.7s; }
+  #splash.hide { opacity: 0; transform: scale(1.1); pointer-events: none; }
+  .stage { position: relative; width: 390px; height: 390px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  canvas#c { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .center-globe { position: relative; z-index: 10; width: 108px; height: 108px; border-radius: 50%; background: radial-gradient(circle at 35% 28%, rgba(25,85,190,0.35) 0%, rgba(2,9,26,0.88) 65%, rgba(15,66,168,0.95) 100%); border: 1.5px solid rgba(90,190,255,0.85); box-shadow: 0 0 28px rgba(0,185,255,0.75), inset 0 4px 12px rgba(255,255,255,0.35), inset 0 -6px 16px rgba(0,160,255,0.5); display: flex; align-items: center; justify-content: center; overflow: hidden; pointer-events: none; }
+  
+  .logo-wrap { position: relative; z-index: 2; width: 68px; height: 68px; display: flex; align-items: center; justify-content: center; font-size: 36px; font-weight: 300; color: rgba(255,255,255,0.92); text-shadow: 0 0 12px rgba(0,210,255,0.8); }
+  .logo-wrap img { width: 100%; height: 100%; object-fit: contain; border-radius: 50%; }
+  canvas#snow { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; }
+  .brand-under { margin-top: 12px; font-size: 16px; font-weight: 600; color: #58b4ff; letter-spacing: 2.2px; text-align: center; text-shadow: 0 0 14px rgba(0,175,255,0.75); }
+  .btn-enter { margin-top: 22px; padding: 13px 34px; border-radius: 99px; background: rgba(0,229,255,0.14); backdrop-filter: blur(14px); border: 1px solid rgba(0,229,255,0.4); color: #e6f7ff; font-size: 14px; cursor: pointer; box-shadow: 0 8px 28px rgba(0,176,255,0.25); }
+  
+  #catalog { max-width: 480px; margin: 0 auto; padding: 18px 16px 70px; opacity: 0; transform: translateY(16px); transition: opacity 0.7s 0.2s, transform 0.7s 0.2s; }
+  #catalog.show { opacity: 1; transform: translateY(0); }
+  .top-glass { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; margin-bottom: 22px; border-radius: 20px; background: rgba(10, 24, 52, 0.55); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid rgba(0, 229, 255, 0.28); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6); }
+  .top-brand { font-size: 16px; font-weight: 600; color: #fff; letter-spacing: 1px; }
+  .top-count { font-size: 12px; color: #5ce1ff; background: rgba(0, 229, 255, 0.14); padding: 5px 12px; border-radius: 99px; border: 1px solid rgba(0, 229, 255, 0.35); }
+  .card { margin-bottom: 24px; border-radius: 24px; overflow: hidden; background: linear-gradient(180deg, rgba(14, 30, 62, 0.58) 0%, rgba(4, 10, 24, 0.9) 100%); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid rgba(0, 229, 255, 0.22); box-shadow: 0 14px 38px rgba(0, 0, 0, 0.75); }
+  .vid { position: relative; aspect-ratio: 16/9; background: #030814; overflow: hidden; }
+  .vid video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .num { position: absolute; top: 12px; left: 12px; z-index: 3; font-size: 12px; color: #a6f2ff; background: rgba(2, 8, 22, 0.72); backdrop-filter: blur(8px); padding: 4px 11px; border-radius: 10px; border: 1px solid rgba(0, 229, 255, 0.35); pointer-events: none; }
+  .body { padding: 18px; }
+  .v-title { font-size: 17px; font-weight: 600; color: #f4f9ff; margin-bottom: 6px; }
+  .v-desc { font-size: 13px; color: #82a4c9; line-height: 1.4; margin-bottom: 16px; }
+  .order-btn { width: 100%; padding: 14px 18px; border-radius: 16px; border: 1px solid rgba(0, 229, 255, 0.48); background: linear-gradient(135deg, rgba(0, 229, 255, 0.22) 0%, rgba(13, 71, 161, 0.32) 100%); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 6px 24px rgba(0, 180, 255, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.38); color: #fff; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: space-between; cursor: pointer; transition: all 0.22s ease; }
+  .order-btn:hover { background: linear-gradient(135deg, rgba(0, 229, 255, 0.34) 0%, rgba(13, 71, 161, 0.42) 100%); box-shadow: 0 8px 30px rgba(0, 229, 255, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.55); transform: translateY(-1px); }
+  .order-btn:active { transform: scale(0.98); }
+  .price { padding: 4px 12px; border-radius: 10px; background: rgba(2, 8, 22, 0.65); border: 1px solid rgba(0, 229, 255, 0.35); color: #5ce1ff; font-weight: 700; }
+  #toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(120px); background: rgba(5, 20, 48, 0.95); backdrop-filter: blur(16px); border: 1px solid #00e5ff; color: #fff; padding: 14px 22px; border-radius: 16px; font-size: 14px; box-shadow: 0 10px 32px rgba(0, 229, 255, 0.38); z-index: 200; transition: transform 0.35s ease; text-align: center; width: 90%; max-width: 380px; }
+  #toast.show { transform: translateX(-50%) translateY(0); }
+
+
+  .top-glass { position: relative; overflow: hidden; }
+  .top-glass > *:not(canvas) { position: relative; z-index: 2; }
+  .order-btn { position: relative; overflow: hidden; }
+  .order-btn > *:not(canvas) { position: relative; z-index: 2; }
+  .box-snow { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; opacity: 0.72; }
+
+
+  #info-screen { position: fixed; inset: 0; background: radial-gradient(circle at 50% 45%, #061636 0%, #000000 75%); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; z-index: 90; opacity: 0; transform: scale(0.95); pointer-events: none; transition: opacity 0.65s ease, transform 0.65s ease; }
+  #info-screen.show { opacity: 1; transform: scale(1); pointer-events: auto; }
+  #info-screen.hide { opacity: 0; transform: scale(1.06); pointer-events: none; }
+  .info-board { position: relative; overflow: hidden; width: 100%; max-width: 420px; padding: 28px 24px; border-radius: 26px; background: linear-gradient(180deg, rgba(14, 30, 64, 0.68) 0%, rgba(4, 11, 26, 0.92) 100%); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(0, 229, 255, 0.35); box-shadow: 0 18px 48px rgba(0, 0, 0, 0.85), inset 0 1px 1px rgba(255, 255, 255, 0.25); text-align: center; }
+  .info-board > *:not(canvas) { position: relative; z-index: 2; }
+  .info-badge { display: inline-block; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #5ce1ff; background: rgba(0, 229, 255, 0.12); padding: 5px 14px; border-radius: 99px; border: 1px solid rgba(0, 229, 255, 0.3); margin-bottom: 14px; }
+  .info-title { font-size: 21px; font-weight: 600; color: #ffffff; margin-bottom: 14px; letter-spacing: 0.5px; }
+  .info-text { font-size: 14px; line-height: 1.6; color: #b8d4f0; margin-bottom: 24px; text-align: left; }
+  .info-text p { margin-bottom: 10px; }
+
+
+  .vid { aspect-ratio: 16/9; width: 100%; max-height: none; }
+  .top-actions { display: flex; align-items: center; gap: 8px; }
+  
+
+
+  
+  .info-icon-btn { width: 28px; height: 28px; border-radius: 50%; border: 1px solid rgba(0, 245, 160, 0.5); background: rgba(0, 220, 145, 0.16); color: #8affd4; font-size: 13px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.2s; }
+  .info-icon-btn:hover { background: rgba(0, 220, 145, 0.3); transform: scale(1.06); }
+  .order-btn { border: 1px solid rgba(0, 235, 185, 0.52) !important; background: linear-gradient(135deg, rgba(0, 215, 255, 0.2) 0%, rgba(0, 185, 130, 0.24) 55%, rgba(13, 71, 161, 0.32) 100%) !important; box-shadow: 0 6px 26px rgba(0, 200, 165, 0.22), inset 0 1px 1px rgba(190, 255, 235, 0.45) !important; }
+  .order-btn:hover { box-shadow: 0 8px 32px rgba(0, 245, 165, 0.38), inset 0 1px 1px rgba(210, 255, 240, 0.65) !important; }
+  .price { border: 1px solid rgba(0, 245, 165, 0.5) !important; color: #7affce !important; background: linear-gradient(145deg, #031c18 0%, #062b26 100%) !important; text-shadow: 0 0 8px rgba(0, 245, 165, 0.45); }
+  .btn-confirm { border: 1px solid rgba(0, 245, 165, 0.55) !important; background: linear-gradient(135deg, rgba(0, 205, 145, 0.35), rgba(0, 180, 255, 0.28)) !important; color: #eafff7 !important; }
+
+
+  body {
+    background: linear-gradient(180deg, #02120e 0%, #041f18 50%, #010b08 100%) !important;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: url("frost.jpg") center/cover no-repeat, url("frost.png") center/cover no-repeat;
+    opacity: 0.28;
+    filter: saturate(1.3) contrast(1.1);
+    pointer-events: none;
+    z-index: 0;
+  }
+  #info-screen {
+    background: radial-gradient(circle at 50% 45%, rgba(6, 38, 29, 0.82) 0%, rgba(1, 12, 9, 0.94) 80%) !important;
+  }
+  .info-board, .top-glass, .card {
+    background: linear-gradient(180deg, rgba(8, 36, 29, 0.64) 0%, rgba(3, 16, 13, 0.86) 100%) !important;
+    backdrop-filter: blur(22px) saturate(140%) !important;
+    -webkit-backdrop-filter: blur(22px) saturate(140%) !important;
+    border: 1px solid rgba(105, 255, 200, 0.28) !important;
+    box-shadow: 0 16px 42px rgba(0, 0, 0, 0.78), inset 0 1px 1px rgba(190, 255, 230, 0.28) !important;
+  }
+  .info-badge, .top-count, .num {
+    color: #7affce !important;
+    background: rgba(0, 245, 160, 0.14) !important;
+    border-color: rgba(0, 245, 160, 0.35) !important;
+  }
+  .v-desc, .info-text { color: #b8e6d5 !important; }
+
+
+  #order-modal { position: fixed; inset: 0; background: rgba(1, 10, 8, 0.8); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 300; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+  #order-modal.open { opacity: 1; pointer-events: auto; }
+  .modal-card { width: 100%; max-width: 390px; padding: 24px 20px; border-radius: 24px; background: linear-gradient(180deg, rgba(10, 42, 33, 0.88) 0%, rgba(3, 16, 13, 0.96) 100%); border: 1px solid rgba(105, 255, 200, 0.42); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9), inset 0 1px 1px rgba(190, 255, 230, 0.3); transform: translateY(14px); transition: transform 0.3s ease; }
+  #order-modal.open .modal-card { transform: translateY(0); }
+  .modal-head { font-size: 18px; font-weight: 600; color: #fff; margin-bottom: 6px; }
+  .modal-sub { font-size: 13px; color: #7affce; margin-bottom: 16px; }
+  .modal-input { width: 100%; padding: 12px 14px; border-radius: 14px; border: 1px solid rgba(105, 255, 200, 0.35); background: rgba(1, 10, 8, 0.78); color: #fff; font-size: 14px; margin-bottom: 12px; outline: none; font-family: inherit; }
+  .modal-input:focus { border-color: #7affce; }
+  .modal-btns { display: flex; gap: 10px; margin-top: 6px; }
+  .btn-cancel { flex: 1; padding: 13px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(255, 255, 255, 0.06); color: #b8e6d5; font-size: 14px; cursor: pointer; }
+  .btn-confirm { flex: 2; padding: 13px; border-radius: 14px; border: 1px solid rgba(0, 245, 165, 0.55); background: linear-gradient(135deg, rgba(0, 205, 145, 0.38), rgba(0, 180, 255, 0.28)); color: #eafff7; font-size: 14px; font-weight: 600; cursor: pointer; }
+
+
+  .tg-group-btn { padding: 5px 12px; border-radius: 99px; border: 1px solid rgba(0, 229, 255, 0.45); background: rgba(0, 175, 255, 0.16); color: #9beeff; font-size: 12px; font-weight: 500; text-decoration: none; cursor: pointer; transition: 0.2s; }
+  .tg-group-btn:hover { background: rgba(0, 175, 255, 0.3); }
+
+</style>
+<style id="escher-fire-style">.info-board, .cat-board { background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4NCIgaGVpZ2h0PSI3Mi43NSIgdmlld0JveD0iMCAwIDg0IDcyLjc1IiBmaWxsPSJub25lIj4KICA8cG9seWdvbiBwb2ludHM9IjQyLDAgODQsMjQuMjUgNDIsNDguNSAwLDI0LjI1IiBzdHJva2U9IiNmZmQyN2QiIHN0cm9rZS13aWR0aD0iMC45NSIgc3Ryb2tlLW9wYWNpdHk9IjAuMjgiIGZpbGw9InJnYmEoMjU1LDE4NSw3NSwwLjAzKSIvPgogIDxwb2x5Z29uIHBvaW50cz0iMCwyNC4yNSA0Miw0OC41IDQyLDcyLjc1IDAsNDguNSIgc3Ryb2tlPSIjZmY3YjFjIiBzdHJva2Utd2lkdGg9IjAuOTUiIHN0cm9rZS1vcGFjaXR5PSIwLjI2IiBmaWxsPSJyZ2JhKDI1NSw5NSwxNSwwLjA0KSIvPgogIDxwb2x5Z29uIHBvaW50cz0iODQsMjQuMjUgNDIsNDguNSA0Miw3Mi43NSA4NCw0OC41IiBzdHJva2U9IiNkOTM4MDgiIHN0cm9rZS13aWR0aD0iMC45NSIgc3Ryb2tlLW9wYWNpdHk9IjAuMzAiIGZpbGw9InJnYmEoMTYwLDI1LDQsMC4wNikiLz4KICA8cG9seWdvbiBwb2ludHM9IjQyLDQ4LjUgODQsNzIuNzUgMCw3Mi43NSIgc3Ryb2tlPSIjZmZkMjdkIiBzdHJva2Utd2lkdGg9IjAuOTUiIHN0cm9rZS1vcGFjaXR5PSIwLjI4IiBmaWxsPSJyZ2JhKDI1NSwxODUsNzUsMC4wMykiLz4KICA8cG9seWdvbiBwb2ludHM9IjAsMCA0MiwwIDAsMjQuMjUiIHN0cm9rZT0iI2Q5MzgwOCIgc3Ryb2tlLXdpZHRoPSIwLjk1IiBzdHJva2Utb3BhY2l0eT0iMC4zMCIgZmlsbD0icmdiYSgxNjAsMjUsNCwwLjA2KSIvPgogIDxwb2x5Z29uIHBvaW50cz0iODQsMCA0MiwwIDg0LDI0LjI1IiBzdHJva2U9IiNmZjdiMWMiIHN0cm9rZS13aWR0aD0iMC45NSIgc3Ryb2tlLW9wYWNpdHk9IjAuMjYiIGZpbGw9InJnYmEoMjU1LDk1LDE1LDAuMDQpIi8+CiAgPHBhdGggZD0iTTQyIDEwIEw2OCAyNC4yNSBMNDIgMzguNSBMMTYgMjQuMjUgWiIgc3Ryb2tlPSIjZmZiMzQ3IiBzdHJva2Utd2lkdGg9IjAuNzUiIHN0cm9rZS1vcGFjaXR5PSIwLjIwIi8+Cjwvc3ZnPg==") repeat center center / 84px 72.75px, linear-gradient(165deg, rgba(64, 18, 5, 0.90) 0%, rgba(24, 4, 1, 0.96) 100%) !important; }</style>
+</head>
+<body>
+<div id="splash">
+  <div class="stage" onclick="go()">
+    <canvas id="c" width="800" height="800"></canvas>
+    <div class="center-globe">
+      <div class="logo-wrap"><img src="logo.png" alt="Logo" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='logo.jpg';}else if(this.dataset.t==1){this.dataset.t=2;this.src='logo.svg';}else{this.style.display='none';this.parentElement.textContent='S';}"></div>
+      <canvas id="snow" width="216" height="216"></canvas><canvas id="glare" width="216" height="216" style="position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;"></canvas>
+    </div>
+  </div>
+  <div class="brand-under">MR.Doncolorone</div>
+  <button class="btn-enter" onclick="go()">Открыть каталог (3 видео)</button>
+</div>
+
+<div id="info-screen">
+  <div class="info-board">
+        <div class="info-badge">MR.Doncolorone</div>
+    <div class="info-title">Давай познакомимся!</div>
+    <div class="info-text">
+      <p>Привет, дорогой друг! Я художник. Поддерживая добрую старую традицию дарить близким открытки и писать им тёплые пожелания на Новый год, я придумал удобный формат, который мгновенно доходит до адресата, несмотря на расстояния.</p>
+      <p>В каталоге собраны уникальные дизайны видеооткрыток. Ты можешь создать своё личное тёплое поздравление с именем конкретного человека и словами, которые укажешь мне сам.</p>
+      <p>Тебе просто нужно выбрать понравившийся дизайн и нажать <b>«Заказать»</b> — я свяжусь с тобой для обсуждения деталей.</p>
+    </div>
+    <button class="order-btn" onclick="openCatalogFromInfo()" style="justify-content:center; gap:10px;">
+      <span>Выбрать видеооткрытку</span>
+      <span style="color:#5ce1ff;">→</span>
+    </button>
+  </div>
+</div>
+
+<div id="catalog"><div class="top-glass"><div class="top-brand">MR.Doncolorone</div><div class="top-actions"><a class="tg-group-btn" href="ВАША_ССЫЛКА_НА_ГРУППУ" target="_blank" onclick="if(window.Telegram&&Telegram.WebApp){Telegram.WebApp.openTelegramLink('ВАША_ССЫЛКА_НА_ГРУППУ');return false;}">Группа</a><div class="top-count">3 видео</div><button class="info-icon-btn" onclick="reopenInfo()" title="О художнике">?</button></div></div><div id="list"></div></div>
+<div id="order-modal">
+  <div class="modal-card">
+    <div class="modal-head" id="m-title">Видеооткрытка №1</div>
+    <div class="modal-sub" id="m-price">Стоимость: 1500 ₽</div>
+    <input type="text" id="m-name" class="modal-input" placeholder="Имя получателя (например: Для мамы Елены)" />
+    <textarea id="m-wish" class="modal-input" rows="3" placeholder="Пожелания или детали (необязательно — можно обсудить в чате)"></textarea>
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="closeModal()">Отмена</button>
+      <button class="btn-confirm" onclick="confirmOrder()">Отправить художнику</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+<script>
+const c = document.getElementById('c'), ctx = c.getContext('2d'), cx = 400, cy = 400;
+let t = 0, fast = false;
+const mesh = document.createElement('canvas'); mesh.width = 800; mesh.height = 800;
+const mctx = mesh.getContext('2d');
+mctx.strokeStyle = 'rgba(120, 238, 255, 0.14)'; mctx.lineWidth = 0.75;
+for (let r = 100; r <= 286; r += 6) { mctx.beginPath(); mctx.arc(cx, cy, r, 0, Math.PI * 2); mctx.stroke(); }
+for (let dir of [-1, 1]) {
+  for (let b = 0; b < 104; b++) {
+    const a0 = (b / 34) * Math.PI * 2; mctx.beginPath();
+    for (let k = 0; k <= 28; k++) {
+      const f = k / 28, r = 100 + f * 186, a = a0 + dir * Math.pow(f, 1.1) * 1.45;
+      k === 0 ? mctx.moveTo(cx + Math.cos(a)*r, cy + Math.sin(a)*r) : mctx.lineTo(cx + Math.cos(a)*r, cy + Math.sin(a)*r);
+    }
+    mctx.stroke();
+  }
+}
+function draw() {
+  ctx.clearRect(0, 0, 800, 800); t += fast ? 0.08 : 0.025;
+  ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, 310, 0, Math.PI * 2); ctx.clip();
+  ctx.fillStyle = '#01040d'; ctx.fillRect(0, 0, 800, 800);
+  const rings = [
+    { r: 280, c1: '#04143d', c2: '#006be6', c3: '#5ef4ff', b: 18 },
+    { r: 242, c1: '#031033', c2: '#0056cc', c3: '#1cd8ff', b: 14 },
+    { r: 204, c1: '#020c26', c2: '#0042a8', c3: '#00b4ff', b: 12 },
+    { r: 166, c1: '#02081c', c2: '#002f80', c3: '#0088e6', b: 10 },
+    { r: 128, c1: '#010512', c2: '#001d57', c3: '#0055b3', b: 8 }
+  ];
+  rings.forEach((rg, idx) => {
+    const currR = rg.r + Math.sin(t * 2 - idx * 0.65) * 4;
+    const g = ctx.createLinearGradient(cx, cy - currR, cx, cy + currR);
+    g.addColorStop(0, rg.c1); g.addColorStop(0.55, rg.c2); g.addColorStop(1, rg.c3);
+    ctx.save(); ctx.shadowColor = rg.c3; ctx.shadowBlur = rg.b + Math.sin(t * 2.4 + idx) * 5;
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, currR, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  });
+  ctx.globalCompositeOperation = 'screen';
+  const wg = ctx.createRadialGradient(cx + Math.sin(Math.sin(t*1.4)*0.35)*65, cy+235, 10, cx, cy+185, 240);
+  wg.addColorStop(0, 'rgba(215,255,255,0.95)'); wg.addColorStop(0.35, 'rgba(0,225,255,0.65)'); wg.addColorStop(0.7, 'rgba(0,110,255,0.2)'); wg.addColorStop(1, 'transparent');
+  ctx.fillStyle = wg; ctx.fillRect(0, 0, 800, 800);
+  ctx.drawImage(mesh, 0, 0);
+  const rl = ctx.createRadialGradient(cx, cy+278, 2, cx, cy+278, 70);
+  rl.addColorStop(0, 'rgba(255,255,255,0.95)'); rl.addColorStop(0.4, 'rgba(0,235,255,0.65)'); rl.addColorStop(1, 'transparent');
+  ctx.fillStyle = rl; ctx.beginPath(); ctx.arc(cx, cy+278, 70, 0, Math.PI*2); ctx.fill();
+  ctx.globalCompositeOperation = 'source-over';
+  const vig = ctx.createRadialGradient(cx, cy, 235, cx, cy, 310);
+  vig.addColorStop(0, 'rgba(0,0,0,0)'); vig.addColorStop(0.84, 'rgba(0,0,0,0.55)'); vig.addColorStop(1, 'rgba(0,0,0,1)');
+  ctx.fillStyle = vig; ctx.fillRect(0, 0, 800, 800);
+  ctx.restore(); requestAnimationFrame(draw);
+}
+draw();
+
+const sc = document.getElementById('snow'), sctx = sc.getContext('2d'), SW = 216, SH = 216;
+function makeFlake(type) {
+  const sp = document.createElement('canvas'); sp.width = 48; sp.height = 48;
+  const g = sp.getContext('2d'); g.translate(24, 24); g.strokeStyle = '#fff'; g.lineCap = 'round'; g.shadowColor = '#7aefff'; g.shadowBlur = 4;
+  for (let i = 0; i < 6; i++) {
+    g.save(); g.rotate((i * Math.PI) / 3); g.lineWidth = 1.6;
+    g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -18); g.stroke(); g.lineWidth = 1.25; g.beginPath();
+    if (type === 0) { g.moveTo(0,-8); g.lineTo(-5,-13); g.moveTo(0,-8); g.lineTo(5,-13); g.moveTo(0,-13); g.lineTo(-3.5,-16.5); g.moveTo(0,-13); g.lineTo(3.5,-16.5); }
+    else if (type === 1) { g.moveTo(0,-7); g.lineTo(6,-3.5); g.moveTo(0,-14); g.lineTo(-4,-18); g.moveTo(0,-14); g.lineTo(4,-18); }
+    else if (type === 2) { g.moveTo(0,-11); g.lineTo(-3.5,-14.5); g.lineTo(0,-18); g.lineTo(3.5,-14.5); g.closePath(); g.moveTo(0,-6); g.lineTo(-3,-9); g.moveTo(0,-6); g.lineTo(3,-9); }
+    else { g.moveTo(-4,-9); g.lineTo(4,-9); g.moveTo(-3,-14); g.lineTo(3,-14); g.moveTo(0,-15); g.lineTo(-3,-18); g.moveTo(0,-15); g.lineTo(3,-18); }
+    g.stroke(); g.restore();
+  }
+  return sp;
+}
+const sprites = [makeFlake(0), makeFlake(1), makeFlake(2), makeFlake(3)];
+const flakes = Array.from({ length: 28 }, (_, i) => ({
+  x: Math.random()*SW, y: Math.random()*SH, s: 12 + Math.random()*7, vy: 0.35 + Math.random()*0.5,
+  amp: 0.4 + Math.random()*0.6, freq: 0.015 + Math.random()*0.02, ph: Math.random()*6.28,
+  rot: Math.random()*6.28, vr: (Math.random()-0.5)*0.025, t: i % 4, a: 0.7 + Math.random()*0.3
+}));
+function drawSnow() {
+  sctx.clearRect(0, 0, SW, SH);
+  flakes.forEach(f => {
+    f.y += fast ? f.vy * 3.5 : f.vy; f.ph += f.freq; f.x += Math.sin(f.ph) * f.amp; f.rot += fast ? f.vr * 3 : f.vr;
+    if (f.y > SH + 12) { f.y = -12; f.x = Math.random()*SW; }
+    sctx.save(); sctx.globalAlpha = f.a; sctx.translate(f.x, f.y); sctx.rotate(f.rot);
+    sctx.drawImage(sprites[f.t], -f.s/2, -f.s/2, f.s, f.s); sctx.restore();
+  });
+  requestAnimationFrame(drawSnow);
+}
+drawSnow();
+
+const gc = document.getElementById("glare"), gctx = gc.getContext("2d");
+setInterval(() => {
+  const a = Date.now() * 0.0022;
+  gctx.clearRect(0, 0, 216, 216);
+  gctx.save();
+  gctx.beginPath(); gctx.arc(108, 108, 106, 0, Math.PI*2); gctx.clip();
+  const lx = 108 + Math.cos(a) * 98, ly = 108 + Math.sin(a) * 98;
+  const g1 = gctx.createRadialGradient(lx, ly, 1, lx, ly, 44);
+  g1.addColorStop(0, "rgba(255, 255, 255, 0.92)");
+  g1.addColorStop(0.35, "rgba(110, 238, 255, 0.45)");
+  g1.addColorStop(1, "rgba(0, 180, 255, 0)");
+  gctx.fillStyle = g1;
+  gctx.beginPath(); gctx.arc(lx, ly, 44, 0, Math.PI*2); gctx.fill();
+  const lx2 = 108 + Math.cos(a + Math.PI) * 98, ly2 = 108 + Math.sin(a + Math.PI) * 98;
+  const g2 = gctx.createRadialGradient(lx2, ly2, 1, lx2, ly2, 34);
+  g2.addColorStop(0, "rgba(0, 210, 255, 0.5)");
+  g2.addColorStop(1, "rgba(0, 180, 255, 0)");
+  gctx.fillStyle = g2;
+  gctx.beginPath(); gctx.arc(lx2, ly2, 34, 0, Math.PI*2); gctx.fill();
+  gctx.restore();
+}, 16);
+
+
+
+
+
+function go() {
+  fast = true;
+  setTimeout(() => {
+    document.getElementById('splash').classList.add('hide');
+    document.getElementById('info-screen').classList.add('show');
+  }, 350);
+}
+function openCatalogFromInfo() {
+  document.getElementById('info-screen').classList.add('hide');
+  document.getElementById('catalog').classList.add('show');
+}
+
+const list = document.getElementById("list");
+for (let i = 1; i <= 3; i++) {
+  const num = i < 10 ? "0" + i : "" + i;
+  const title = "Видеооткрытка №" + i;
+  const price = (i * 1500) + " ₽";
+  const div = document.createElement("div");
+  div.className = "card";
+  div.innerHTML = `<div class="vid" oncontextmenu="return false;"><span class="num">${num} / 3</span><video src="videos/video${i}.mp4" poster="videos/video${i}.jpg" controls playsinline preload="none" controlsList="nodownload noplaybackrate" disablePictureInPicture></video></div><div class="body"><div class="v-title">${title}</div><div class="v-desc">Уникальный авторский дизайн открытки №${i}. Нажмите «Заказать», чтобы мгновенно отправить запрос.</div><button class="order-btn" onclick="sendOrder('${title}', '${price}')"><span>Заказать</span><span class="price">${price}</span></button></div>`;
+  list.appendChild(div);
+}
+
+
+
+
+function makeRichFlake(type) {
+  const sp = document.createElement("canvas"); sp.width = 64; sp.height = 64;
+  const g = sp.getContext("2d"); g.translate(32, 32); g.strokeStyle = "#ffffff"; g.lineCap = "round"; g.shadowColor = "#7aefff"; g.shadowBlur = 5;
+  for (let i = 0; i < 6; i++) {
+    g.save(); g.rotate((i * Math.PI) / 3); g.lineWidth = 2.0;
+    g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -24); g.stroke();
+    g.lineWidth = 1.5; g.beginPath();
+    if (type === 0) {
+      g.moveTo(0,-10); g.lineTo(-7,-17); g.moveTo(0,-10); g.lineTo(7,-17);
+      g.moveTo(0,-17); g.lineTo(-5,-22); g.moveTo(0,-17); g.lineTo(5,-22);
+    } else if (type === 1) {
+      g.moveTo(0,-9); g.lineTo(8,-4.5);
+      g.moveTo(0,-18); g.lineTo(-6,-23); g.moveTo(0,-18); g.lineTo(6,-23);
+    } else if (type === 2) {
+      g.moveTo(0,-14); g.lineTo(-5,-19); g.lineTo(0,-24); g.lineTo(5,-19); g.closePath();
+      g.moveTo(0,-8); g.lineTo(-4,-12); g.moveTo(0,-8); g.lineTo(4,-12);
+    } else if (type === 3) {
+      g.moveTo(-6,-11); g.lineTo(6,-11); g.moveTo(-4,-18); g.lineTo(4,-18);
+      g.moveTo(0,-19); g.lineTo(-4,-24); g.moveTo(0,-19); g.lineTo(4,-24);
+    } else if (type === 4) {
+      g.moveTo(0,-7); g.lineTo(-6,-11); g.lineTo(-6,-17); g.lineTo(0,-21); g.lineTo(6,-17); g.lineTo(6,-11); g.closePath();
+    } else {
+      g.moveTo(-5,-8); g.lineTo(0,-14); g.lineTo(5,-8);
+      g.moveTo(-4,-16); g.lineTo(0,-23); g.lineTo(4,-16);
+    }
+    g.stroke(); g.restore();
+  }
+  return sp;
+}
+
+
+function makeCrystal(isEmerald) {
+  const sp = document.createElement("canvas"); sp.width = 64; sp.height = 64;
+  const g = sp.getContext("2d"); g.translate(32, 32);
+  const cMain = isEmerald ? "#00f5a0" : "#70e8ff";
+  const cDeep = isEmerald ? "rgba(0, 145, 95, 0.55)" : "rgba(0, 120, 215, 0.5)";
+  const cLight = isEmerald ? "#c9ffea" : "#ffffff";
+
+  g.shadowColor = cMain;
+  g.shadowBlur = 7;
+
+  // Внешний вытянутый шестигранный кристалл
+  g.beginPath();
+  g.moveTo(0, -25); g.lineTo(13, -10); g.lineTo(13, 10);
+  g.lineTo(0, 25); g.lineTo(-13, 10); g.lineTo(-13, -10);
+  g.closePath();
+  g.fillStyle = cDeep;
+  g.fill();
+  g.strokeStyle = cMain;
+  g.lineWidth = 1.6;
+  g.stroke();
+
+  // Внутренние грани кристалла (эффект огранки)
+  g.beginPath();
+  g.moveTo(0, -14); g.lineTo(6, -5); g.lineTo(6, 5);
+  g.lineTo(0, 14); g.lineTo(-6, 5); g.lineTo(-6, -5);
+  g.closePath();
+  g.fillStyle = isEmerald ? "rgba(0, 245, 160, 0.32)" : "rgba(140, 240, 255, 0.32)";
+  g.fill();
+  g.strokeStyle = cLight;
+  g.lineWidth = 1.0;
+  g.stroke();
+
+  // Ребра от углов к центральной грани
+  g.beginPath();
+  g.moveTo(0, -25); g.lineTo(0, -14);
+  g.moveTo(13, -10); g.lineTo(6, -5);
+  g.moveTo(13, 10); g.lineTo(6, 5);
+  g.moveTo(0, 25); g.lineTo(0, 14);
+  g.moveTo(-13, 10); g.lineTo(-6, 5);
+  g.moveTo(-13, -10); g.lineTo(-6, -5);
+  g.stroke();
+
+  return sp;
+}
+
+function initBoxSnow() {
+  const richSprites = [makeRichFlake(0), makeRichFlake(1), makeCrystal(false), makeRichFlake(2), makeCrystal(true), makeRichFlake(3), makeCrystal(true)];
+  const sizePresets = [7.5, 11, 15, 19]; // 4 чётко разных размера для 3D-глубины
+  const boxes = document.querySelectorAll(".top-glass, .order-btn, .info-board");
+
+  boxes.forEach((box, bIdx) => {
+    const oldCv = box.querySelector(".box-snow");
+    if (oldCv) oldCv.remove();
+    const cv = document.createElement("canvas");
+    cv.className = "box-snow";
+    cv.style.opacity = "0.88";
+    box.insertBefore(cv, box.firstChild);
+    const bctx = cv.getContext("2d");
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    function resize() {
+      const rect = box.getBoundingClientRect();
+      cv.width = (rect.width || 340) * dpr;
+      cv.height = (rect.height || 54) * dpr;
+    }
+    resize();
+    window.addEventListener("resize", resize);
+
+    const count = box.classList.contains("info-board") ? 26 : (box.classList.contains("top-glass") ? 18 : 14);
+    const items = Array.from({ length: count }, (_, i) => {
+      const sizeBase = sizePresets[i % 4];
+      const depthScale = sizeBase / 13; // крупные летят чуть быстрее, мелкие глубже и плавнее
+      return {
+        x: 20 + Math.random() * 280,
+        y: 8 + Math.random() * 36,
+        vx: (Math.random() < 0.5 ? -1 : 1) * (0.55 + Math.random() * 0.55) * depthScale,
+        vy: (Math.random() < 0.5 ? -1 : 1) * (0.35 + Math.random() * 0.35) * depthScale,
+        swayPh: Math.random() * 6.28,
+        swaySpd: 0.03 + Math.random() * 0.03,
+        s: sizeBase * dpr,
+        rot: Math.random() * 6.28,
+        vr: (Math.random() < 0.5 ? -1 : 1) * (0.025 + Math.random() * 0.045),
+        t: (i + bIdx) % 7,
+        a: 0.45 + depthScale * 0.38
+      };
+    });
+
+    function tick() {
+      if ((document.getElementById("catalog").classList.contains("show") || document.getElementById("info-screen").classList.contains("show"))) {
+        const W = cv.width, H = cv.height;
+        bctx.clearRect(0, 0, W, H);
+        items.forEach(f => {
+          const pad = f.s * 0.55;
+          f.swayPh += f.swaySpd;
+          f.x += f.vx + Math.cos(f.swayPh) * 0.25 * dpr;
+          f.y += f.vy + Math.sin(f.swayPh) * 0.22 * dpr;
+          f.rot += f.vr;
+
+          if (f.x < pad) { f.x = pad; f.vx = Math.abs(f.vx); f.vr = -f.vr * 1.05; }
+          if (f.x > W - pad) { f.x = W - pad; f.vx = -Math.abs(f.vx); f.vr = -f.vr * 1.05; }
+          if (f.y < pad) { f.y = pad; f.vy = Math.abs(f.vy); f.vr = -f.vr; }
+          if (f.y > H - pad) { f.y = H - pad; f.vy = -Math.abs(f.vy); f.vr = -f.vr; }
+          if (Math.abs(f.vr) > 0.09) f.vr *= 0.85;
+
+          bctx.save();
+          bctx.globalAlpha = Math.min(1, f.a);
+          bctx.translate(f.x, f.y);
+          bctx.rotate(f.rot);
+          bctx.drawImage(richSprites[f.t], -f.s/2, -f.s/2, f.s, f.s);
+
+          if (f.t === 4 || f.t === 6) {
+            const tw = Math.pow(Math.max(0, Math.sin(Date.now() * 0.0038 + f.swayPh * 2.5)), 2);
+            if (tw > 0.08) {
+              const sx = f.x + 7 * dpr, sy = f.y - 5 * dpr, r = (3.6 + tw * 3.4) * dpr;
+              bctx.save();
+              bctx.globalAlpha = tw * 0.95;
+              bctx.translate(sx, sy);
+              bctx.fillStyle = "#d9fff1";
+              bctx.shadowColor = "#00f5a0";
+              bctx.shadowBlur = 9 * dpr;
+              bctx.beginPath();
+              bctx.moveTo(0, -r); bctx.quadraticCurveTo(0, 0, r, 0);
+              bctx.quadraticCurveTo(0, 0, 0, r); bctx.quadraticCurveTo(0, 0, -r, 0);
+              bctx.quadraticCurveTo(0, 0, 0, -r);
+              bctx.fill();
+              bctx.restore();
+            }
+          }
+
+
+          
+
+
+          
+
+          bctx.restore();
+        });
+      }
+      requestAnimationFrame(tick);
+    }
+    tick();
+  });
+}
+initBoxSnow();
+
+
+function reopenInfo() {
+  const inf = document.getElementById("info-screen");
+  inf.classList.remove("hide");
+  inf.classList.add("show");
+}
+let currentOrder = { title: "", price: "" };
+function sendOrder(title, price) {
+  currentOrder = { title, price };
+  document.getElementById("m-title").textContent = title;
+  document.getElementById("m-price").textContent = "Стоимость: " + price;
+  document.getElementById("m-name").value = "";
+  document.getElementById("m-wish").value = "";
+  document.getElementById("order-modal").classList.add("open");
+}
+function closeModal() {
+  document.getElementById("order-modal").classList.remove("open");
+}
+function confirmOrder() {
+  const recipient = document.getElementById("m-name").value.trim();
+  const wish = document.getElementById("m-wish").value.trim();
+  closeModal();
+  const payload = JSON.stringify({
+    title: currentOrder.title,
+    price: currentOrder.price,
+    recipient: recipient || "Не указано",
+    wish: wish || "Без комментариев"
+  });
+  if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initData) {
+    window.Telegram.WebApp.sendData(payload);
+  } else {
+    const t = document.getElementById("toast");
+    t.textContent = "Тест в браузере: " + payload;
+    t.classList.add("show");
+    setTimeout(() => t.classList.remove("show"), 4000);
+  }
+}
+
+
+
+document.addEventListener("play", function(e){ document.querySelectorAll("video").forEach(v => { if(v !== e.target) v.pause(); }); }, true);
+</script>
+</body>
+</html>
