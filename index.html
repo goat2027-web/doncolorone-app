@@ -145,6 +145,7 @@ document.addEventListener("play", function(e){ document.querySelectorAll("video"
 <style id="surprise-pill-css">@keyframes surpGlow{0%,100%{box-shadow:0 0 10px rgba(255,155,35,.38),inset 0 1px 1px rgba(255,230,170,.35)}50%{box-shadow:0 0 18px rgba(255,175,55,.78),inset 0 1px 1px rgba(255,240,190,.55)}}.surprise-pill-btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;height:32px!important;padding:0 12px!important;width:auto!important;border-radius:99px!important;background:linear-gradient(135deg,rgba(255,140,25,.42) 0%,rgba(205,52,6,.56) 100%)!important;border:1px solid rgba(255,200,95,.75)!important;color:#fff7e6!important;-webkit-text-fill-color:#fff7e6!important;font-size:11.5px!important;font-weight:700!important;letter-spacing:.2px!important;white-space:nowrap!important;cursor:pointer!important;animation:surpGlow 2.4s ease-in-out infinite!important}</style>
 
 
+<style id="clean-gallery-header">#catalog .top{display:flex!important;align-items:center!important;justify-content:space-between!important;padding:12px 14px!important}#catalog .top .top-pill,#catalog .top .top-count{display:none!important}#catalog .top .surprise-pill-btn{margin-left:auto!important;display:inline-flex!important;align-items:center!important;gap:6px!important;height:34px!important;padding:0 14px!important;border-radius:99px!important;background:linear-gradient(135deg,rgba(255,140,25,.48) 0%,rgba(205,52,6,.62) 100%)!important;border:1px solid rgba(255,205,105,.82)!important;color:#fff7e6!important;font-size:12px!important;font-weight:700!important;cursor:pointer!important;z-index:20!important}</style>
 </head>
 <body>
 <div id="splash">
@@ -545,6 +546,6 @@ document.addEventListener("play", function(e){ document.querySelectorAll("video"
 <script id="surprise-pill-js">window.addEventListener("DOMContentLoaded",()=>{document.querySelectorAll("#catalog .top button,#catalog .top [role=button],#catalog .top .bauble,#catalog .top div").forEach(el=>{if(el.textContent.trim()==="?"){el.className="surprise-pill-btn";el.innerHTML=`<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#ffdf8e" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z"/></svg> Сюрприз`;el.onclick=(e)=>{e.preventDefault();e.stopPropagation();if(typeof window.openOracleGame==="function")window.openOracleGame();};}});});</script>
 
 
-<script src="oracle.js?v=1"></script>
+<script src="oracle.js?v=2"></script>
 </body>
 </html>
