@@ -296,16 +296,18 @@ function openCatalogFromInfo() {
   document.getElementById('catalog').classList.add('show');
 }
 
+const CATALOG_ITEMS = [
+  { file: "v300_01.mp4", thumb: "v300_01.jpg", title: "Видеооткрытка №01", price: "300 ₽", desc: "Новогодняя видеооткрытка с огненным настроением 2027. Нажмите «Заказать», чтобы мгновенно оформить." },
+  { file: "v500_02.mp4", thumb: "v500_02.jpg", title: "Видеооткрытка №02", price: "500 ₽", desc: "Персональная видеооткрытка с тёплыми пожеланиями на 2027 год. Нажмите «Заказать», чтобы мгновенно оформить." }
+];
 const list = document.getElementById("list");
-for (let i = 1; i <= 3; i++) {
-  const num = i < 10 ? "0" + i : "" + i;
-  const title = "Видеооткрытка №" + i;
-  const price = (i * 1500) + " ₽";
+CATALOG_ITEMS.forEach((item, idx) => {
+  const num = (idx + 1) < 10 ? "0" + (idx + 1) : "" + (idx + 1);
   const div = document.createElement("div");
   div.className = "card";
-  div.innerHTML = `<div class="vid" oncontextmenu="return false;"><span class="num">${num} / 3</span><video src="videos/video${i}.mp4" poster="videos/video${i}.jpg" controls playsinline preload="none" controlsList="nodownload noplaybackrate" disablePictureInPicture></video></div><div class="body"><div class="v-title">${title}</div><div class="v-desc">Уникальный авторский дизайн открытки №${i}. Нажмите «Заказать», чтобы мгновенно отправить запрос.</div><button class="order-btn" onclick="sendOrder('${title}', '${price}')"><span>Заказать</span><span class="price">${price}</span></button></div>`;
+  div.innerHTML = `<div class="vid" oncontextmenu="return false;"><span class="num">${num} / ${CATALOG_ITEMS.length}</span><video src="videos/${item.file}" poster="thumbs/${item.thumb}" controls playsinline preload="none" controlsList="nodownload noplaybackrate" disablePictureInPicture></video></div><div class="body"><div class="v-title">${item.title}</div><div class="v-desc">${item.desc}</div><button class="order-btn" onclick="sendOrder('${item.title}', '${item.price}')"><span>Заказать</span><span class="price">${item.price}</span></button></div>`;
   list.appendChild(div);
-}
+});
 
 
 
