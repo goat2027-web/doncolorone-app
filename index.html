@@ -507,12 +507,14 @@ function closeModal() {
   document.getElementById("order-modal").classList.remove("open");
 }
 function confirmOrder() {
+  const contact = (document.getElementById("m-contact")?.value || "").trim();
   const recipient = document.getElementById("m-name").value.trim();
   const wish = document.getElementById("m-wish").value.trim();
   closeModal();
   const payload = JSON.stringify({
     title: currentOrder.title,
     price: currentOrder.price,
+    contact: contact,
     recipient: recipient || "Не указано",
     wish: wish || "Без комментариев"
   });
