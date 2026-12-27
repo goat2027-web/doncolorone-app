@@ -516,7 +516,7 @@ function confirmOrder() {
     recipient: recipient || "Не указано",
     wish: wish || "Без комментариев"
   });
-  if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initData) {
+  if (window.Telegram && window.Telegram.WebApp) {
     window.Telegram.WebApp.sendData(payload);
   } else {
     const t = document.getElementById("toast");
