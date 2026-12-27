@@ -519,6 +519,7 @@ function confirmOrder() {
     wish: wish || "Без комментариев"
   });
   if (window.Telegram && window.Telegram.WebApp) {
+    window.Telegram.WebApp.ready();
     window.Telegram.WebApp.sendData(payload);
   } else {
     const t = document.getElementById("toast");
