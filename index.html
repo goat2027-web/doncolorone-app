@@ -178,7 +178,6 @@ document.addEventListener("play", function(e){ document.querySelectorAll("video"
   <div class="modal-card">
     <div class="modal-head" id="m-title">Видеооткрытка №1</div>
     <div class="modal-sub" id="m-price">Стоимость: 1500 ₽</div>
-    <input id="m-contact" class="m-inp" type="text" placeholder="Твой @username или телефон" style="margin-bottom:10px;">
     <input type="text" id="m-name" class="modal-input" placeholder="Имя получателя (например: Для мамы Елены)" />
     <textarea id="m-wish" class="modal-input" rows="3" placeholder="Пожелания или детали (необязательно — можно обсудить в чате)"></textarea>
     <div class="modal-btns">
@@ -507,29 +506,23 @@ function closeModal() {
   document.getElementById("order-modal").classList.remove("open");
 }
 function confirmOrder() {
-  const contact = (document.getElementById("m-contact")?.value || "").trim();
-  const recipient = document.getElementById("m-name").value.trim();
-  const wish = document.getElementById("m-wish").value.trim();
+  const recipient = (document.getElementById("m-name")?.value || "").trim() || "Не указано";
+  const wish = (document.getElementById("m-wish")?.value || "").trim() || "Без комментариев";
   closeModal();
-  const payload = JSON.stringify({
-    title: currentOrder.title,
-    price: currentOrder.price,
-    contact: contact,
-    recipient: recipient || "Не указано",
-    wish: wish || "Без комментариев"
-  });
-  if (window.Telegram && window.Telegram.WebApp) {
-    window.Telegram.WebApp.ready();
-    window.Telegram.WebApp.sendData(payload);
-  } else {
-    const t = document.getElementById("toast");
-    t.textContent = "Тест в браузере: " + payload;
-    t.classList.add("show");
-    setTimeout(() => t.classList.remove("show"), 4000);
+  const payload = JSON.stringify({ title: currentOrder.title, price: currentOrder.price, recipient, wish });
+  const tg = window.Telegram && window.Telegram.WebApp;
+  if (tg) {
+    try { tg.ready(); tg.sendData(payload); } catch (e) {}
+    setTimeout(() => {
+      try {
+        const b64 = btoa(unescape(encodeURIComponent(payload))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+        const url = "https://t.me_" + b64;
+        if (tg.openTelegramLink) tg.openTelegramLink(url);
+        else window.location.href = url;
+      } catch (e) {}
+    }, 550);
   }
 }
-
-
 
 document.addEventListener("play", function(e){ document.querySelectorAll("video").forEach(v => { if(v !== e.target) v.pause(); }); }, true);
 
