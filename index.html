@@ -576,5 +576,42 @@ window.openAllVideos = function() {
   if (typeof showVideos === "function") showVideos(all, false);
 };
 </script>
+
+<script>
+document.addEventListener("click", function(ev) {
+  const btn = ev.target && ev.target.closest(".btn-confirm");
+  if (!btn) return;
+  ev.preventDefault();
+  ev.stopImmediatePropagation();
+
+  const card = btn.closest(".modal-card") || document;
+  const title = (card.querySelector("#m-title")?.textContent || "Видеооткрытка").trim();
+  const price = (card.querySelector("#m-price")?.textContent || "200 ₽").replace("Стоимость:", "").trim();
+  const rec = (card.querySelector("#m-name")?.value || "").trim() || "Без имени";
+  const wish = (card.querySelector("#m-wish")?.value || "").trim() || "-";
+
+  btn.textContent = "Отправка...";
+  document.querySelectorAll("#order-modal").forEach(m => m.classList.remove("open"));
+
+  const payload = JSON.stringify({ title, price, recipient: rec, wish });
+  const raw = [title.slice(0,12), price.replace(/\D/g,""), rec.slice(0,12), wish.slice(0,14)].join("|");
+  const bytes = new TextEncoder().encode(raw).slice(0, 42);
+  let bin = ""; bytes.forEach(x => bin += String.fromCharCode(x));
+  const b64 = btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+  const url = "https://t" + ".me/art_god_kozy_2027_bot?start=o_" + b64;
+
+  const tg = window.Telegram && window.Telegram.WebApp;
+  if (tg) {
+    try { tg.ready(); tg.sendData(payload); } catch(e) {}
+    setTimeout(() => {
+      btn.textContent = "Отправить художнику";
+      if (tg.openTelegramLink) tg.openTelegramLink(url);
+      else window.location.assign(url);
+    }, 300);
+  } else {
+    window.location.assign(url);
+  }
+}, true);
+</script>
 </body>
 </html>
