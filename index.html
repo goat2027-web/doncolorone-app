@@ -590,9 +590,6 @@ document.addEventListener("click", function(ev) {
   const rec = (card.querySelector("#m-name")?.value || "").trim() || "Без имени";
   const wish = (card.querySelector("#m-wish")?.value || "").trim() || "-";
 
-  btn.textContent = "Отправка...";
-  document.querySelectorAll("#order-modal").forEach(m => m.classList.remove("open"));
-
   const payload = JSON.stringify({ title, price, recipient: rec, wish });
   const raw = [title.slice(0,12), price.replace(/\D/g,""), rec.slice(0,12), wish.slice(0,14)].join("|");
   const bytes = new TextEncoder().encode(raw).slice(0, 42);
@@ -603,14 +600,17 @@ document.addEventListener("click", function(ev) {
   const tg = window.Telegram && window.Telegram.WebApp;
   if (tg) {
     try { tg.ready(); tg.sendData(payload); } catch(e) {}
-    setTimeout(() => {
-      btn.textContent = "Отправить художнику";
-      if (tg.openTelegramLink) tg.openTelegramLink(url);
-      else window.location.assign(url);
-    }, 300);
-  } else {
-    window.location.assign(url);
   }
+
+  btn.textContent = "✅ Отправлено!";
+  btn.style.background = "#00c853";
+  setTimeout(() => {
+    document.querySelectorAll("#order-modal").forEach(m => m.classList.remove("open"));
+    btn.textContent = "Отправить художнику";
+    btn.style.background = "";
+    if (tg && tg.openTelegramLink) tg.openTelegramLink(url);
+    else window.location.assign(url);
+  }, 350);
 }, true);
 </script>
 </body>
